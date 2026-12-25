@@ -78,7 +78,7 @@ src/main/java/com/stockmaster/
 ## 🚀 Prérequis
 
 - **Java 21** (JDK)
-- **Maven 3.9+**
+- Maven est fourni via le **Maven Wrapper** (`mvnw` / `mvnw.cmd`) et téléchargé automatiquement au premier lancement
 - **PostgreSQL 15+** ou **MySQL 8.0+** (ou H2 pour développement)
 
 ## 📦 Installation
@@ -135,29 +135,51 @@ db.password=stockmaster123
 ```
 
 ### 4. Compiler et lancer
+Sous Windows PowerShell :
 ```bash
 # Compiler
-mvn clean compile
+.\mvnw.cmd clean compile
 
 # Lancer en développement
-mvn javafx:run
+.\mvnw.cmd javafx:run
 
 # Créer l'exécutable (JAR fat)
-mvn clean package
+.\mvnw.cmd clean package
+java -jar target\stockmaster-1.0.0.jar
+```
+
+Sous Linux ou macOS :
+```bash
+# Compiler
+./mvnw clean compile
+
+# Lancer en développement
+./mvnw javafx:run
+
+# Créer l'exécutable (JAR fat)
+./mvnw clean package
 java -jar target/stockmaster-1.0.0.jar
 ```
 
 ## 🔧 Profils Maven
 
+Windows PowerShell :
 ```bash
 # PostgreSQL (défaut)
-mvn clean package -Ppostgresql
+.\mvnw.cmd clean package -Ppostgresql
 
 # MySQL
-mvn clean package -Pmysql
+.\mvnw.cmd clean package -Pmysql
 
 # H2 (dév/test)
-mvn clean package -Ph2
+.\mvnw.cmd clean package -Ph2
+```
+
+Linux ou macOS :
+```bash
+./mvnw clean package -Ppostgresql
+./mvnw clean package -Pmysql
+./mvnw clean package -Ph2
 ```
 
 ## 👤 Comptes par défaut
@@ -189,12 +211,19 @@ STOCKMASTER/
 
 ## 🧪 Tests
 
+Windows PowerShell :
 ```bash
 # Lancer les tests unitaires
-mvn test
+.\mvnw.cmd test
 
 # Rapport de couverture
-mvn jacoco:report
+.\mvnw.cmd jacoco:report
+```
+
+Linux ou macOS :
+```bash
+./mvnw test
+./mvnw jacoco:report
 ```
 
 ## 📚 Documentation
