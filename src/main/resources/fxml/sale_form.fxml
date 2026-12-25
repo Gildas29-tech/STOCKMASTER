@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.SaleFormController">
+    <top>
+        <ToolBar>
+            <Button fx:id="saveButton" text="Enregistrer (Devis)" onAction="#handleSave" styleClass="primary-button"/>
+            <Button fx:id="completeButton" text="Finaliser" onAction="#handleComplete" styleClass="success-button"/>
+            <Button fx:id="cancelButton" text="Annuler" onAction="#handleCancel"/>
+        </ToolBar>
+    </top>
+    <center>
+        <VBox spacing="10" BorderPane.alignment="CENTER">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <!-- En-tête de la vente -->
+            <GridPane hgap="10" vgap="10">
+                <Label text="N° Facture :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="invoiceNumberField" GridPane.columnIndex="1" GridPane.rowIndex="0" editable="false" prefWidth="200"/>
+
+                <Label text="Client :" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="customerComboBox" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="300"/>
+
+                <Label text="Date :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <DatePicker fx:id="saleDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Notes :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextArea fx:id="notesArea" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" prefRowCount="2" wrapText="true"/>
+            </GridPane>
+
+            <!-- Lignes de vente -->
+            <Label text="Articles" styleClass="section-title"/>
+            <HBox spacing="5">
+                <ComboBox fx:id="productComboBox" prefWidth="300" promptText="Produit"/>
+                <TextField fx:id="quantityField" promptText="Qté" prefWidth="80"/>
+                <TextField fx:id="unitPriceField" promptText="Prix unitaire" prefWidth="120"/>
+                <TextField fx:id="discountField" promptText="Remise" prefWidth="100"/>
+                <Button fx:id="addItemButton" text="Ajouter" onAction="#handleAddItem" styleClass="primary-button"/>
+            </HBox>
+            <TableView fx:id="itemsTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="productCodeColumn" text="Code" prefWidth="100"/>
+                    <TableColumn fx:id="productNameColumn" text="Produit" prefWidth="250"/>
+                    <TableColumn fx:id="quantityColumn" text="Qté" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="unitPriceColumn" text="Prix unitaire" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="discountColumn" text="Remise" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="discountAmount"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="totalPriceColumn" text="Total" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="removeItemButton" text="Supprimer ligne" onAction="#handleRemoveItem" disable="true" styleClass="danger-button"/>
+            </HBox>
+
+            <!-- Totaux -->
+            <GridPane hgap="20" vgap="5" styleClass="totals-grid">
+                <Label fx:id="subtotalLabel" text="Sous-total : 0,00 €" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <Label fx:id="totalDiscountLabel" text="Remise : 0,00 €" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label fx:id="taxLabel" text="TVA (20%) : 0,00 €" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label fx:id="totalAmountLabel" text="TOTAL : 0,00 €" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="total-label"/>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

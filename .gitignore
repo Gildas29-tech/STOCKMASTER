@@ -1,0 +1,110 @@
+# ========================================
+# StockMaster - .gitignore
+# ========================================
+
+# Compiled class files
+*.class
+
+# Maven
+target/
+*.jar
+*.war
+*.ear
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+*.launch
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+stockmaster.log
+stockmaster-error.log
+audit.log
+*.log.*
+
+# Database
+data/
+*.db
+*.h2.db
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Reports generated
+reports/
+*.jasper
+*.jrprint
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Local configuration (ne pas versionner)
+src/main/resources/database.properties.local
+src/main/resources/application-local.yml
+src/main/resources/application-dev.yml
+
+# KeyStore / Certificats
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.crt
+*.key
+
+# Coverage reports
+jacoco.exec
+target/site/jacoco/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# NetBeans
+nbproject/
+build/
+dist/
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Profiling
+*.hprof
+*.jfr
+
+# Docker
+docker-compose.override.yml
+
+# Environment
+.env
+.env.local
+.env.*.local

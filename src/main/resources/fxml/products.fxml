@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.ProductsController">
+    <top>
+        <ToolBar>
+            <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="200" onAction="#handleSearch"/>
+            <ComboBox fx:id="categoryFilter" prefWidth="180" onAction="#handleSearch"/>
+            <ComboBox fx:id="supplierFilter" prefWidth="180" onAction="#handleSearch"/>
+            <Button fx:id="refreshButton" text="Actualiser" onAction="#handleRefresh"/>
+        </ToolBar>
+    </top>
+    <center>
+        <TableView fx:id="productsTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="codeColumn" text="Code" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="code"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="nameColumn" text="Nom" prefWidth="250">
+                    <cellValueFactory><PropertyValueFactory property="name"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="categoryColumn" text="Catégorie" prefWidth="150"/>
+                <TableColumn fx:id="supplierColumn" text="Fournisseur" prefWidth="150"/>
+                <TableColumn fx:id="purchasePriceColumn" text="Prix d'achat" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="purchasePrice"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="salePriceColumn" text="Prix de vente" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="salePrice"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="stockColumn" text="Stock" prefWidth="80">
+                    <cellValueFactory><PropertyValueFactory property="currentStock"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="minStockColumn" text="Stock min" prefWidth="80">
+                    <cellValueFactory><PropertyValueFactory property="minStock"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="activeColumn" text="Actif" prefWidth="70">
+                    <cellValueFactory><PropertyValueFactory property="active"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Button fx:id="addButton" text="Ajouter" onAction="#handleAdd" styleClass="primary-button"/>
+            <Button fx:id="editButton" text="Modifier" onAction="#handleEdit" disable="true"/>
+            <Button fx:id="deleteButton" text="Supprimer" onAction="#handleDelete" disable="true" styleClass="danger-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>

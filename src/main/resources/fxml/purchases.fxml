@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.PurchasesController">
+    <top>
+        <ToolBar>
+            <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="200" onAction="#handleSearch"/>
+            <ComboBox fx:id="statusFilter" prefWidth="150" onAction="#handleSearch"/>
+            <ComboBox fx:id="supplierFilter" prefWidth="180" onAction="#handleSearch"/>
+            <DatePicker fx:id="startDatePicker" onAction="#handleSearch"/>
+            <Label text="à"/>
+            <DatePicker fx:id="endDatePicker" onAction="#handleSearch"/>
+            <Button fx:id="refreshButton" text="Actualiser" onAction="#handleRefresh"/>
+        </ToolBar>
+    </top>
+    <center>
+        <TableView fx:id="purchasesTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="referenceColumn" text="Référence" prefWidth="150">
+                    <cellValueFactory><PropertyValueFactory property="reference"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="supplierColumn" text="Fournisseur" prefWidth="200"/>
+                <TableColumn fx:id="orderDateColumn" text="Date commande" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="orderDate"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="expectedDateColumn" text="Date prévue" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="expectedDate"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="statusColumn" text="Statut" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="status"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="totalAmountColumn" text="Montant total" prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="totalAmount"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Button fx:id="newButton" text="Nouveau" onAction="#handleNew" styleClass="primary-button"/>
+            <Button fx:id="editButton" text="Modifier" onAction="#handleEdit" disable="true"/>
+            <Button fx:id="receiveButton" text="Réceptionner" onAction="#handleReceive" disable="true"/>
+            <Button fx:id="cancelButton" text="Annuler" onAction="#handleCancel" disable="true" styleClass="danger-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>

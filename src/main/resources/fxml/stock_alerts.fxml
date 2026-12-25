@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.StockAlertsController">
+    <top>
+        <ToolBar>
+            <ComboBox fx:id="filterComboBox" prefWidth="150"/>
+            <Button fx:id="refreshButton" text="Actualiser" onAction="#handleRefresh"/>
+        </ToolBar>
+    </top>
+    <center>
+        <TableView fx:id="alertsTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="codeColumn" text="Code" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="code"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="nameColumn" text="Nom" prefWidth="250">
+                    <cellValueFactory><PropertyValueFactory property="name"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="categoryColumn" text="Catégorie" prefWidth="150"/>
+                <TableColumn fx:id="currentStockColumn" text="Stock actuel" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="currentStock"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="minStockColumn" text="Stock min" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="minStock"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="maxStockColumn" text="Stock max" prefWidth="100">
+                    <cellValueFactory><PropertyValueFactory property="maxStock"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="statusColumn" text="Statut" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" BorderPane.alignment="CENTER">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Button fx:id="reorderButton" text="Commander" onAction="#handleReorder" styleClass="primary-button"/>
+        </HBox>
+    </bottom>
+</BorderPane>

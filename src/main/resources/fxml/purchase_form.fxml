@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.PurchaseFormController">
+    <top>
+        <ToolBar>
+            <Button fx:id="saveButton" text="Enregistrer" onAction="#handleSave" styleClass="primary-button"/>
+            <Button fx:id="cancelButton" text="Annuler" onAction="#handleCancel"/>
+        </ToolBar>
+    </top>
+    <center>
+        <VBox spacing="10" BorderPane.alignment="CENTER">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <!-- En-tête du bon de commande -->
+            <GridPane hgap="10" vgap="10">
+                <Label text="Référence :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="referenceField" GridPane.columnIndex="1" GridPane.rowIndex="0" editable="false" prefWidth="200"/>
+
+                <Label text="Fournisseur :" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="supplierComboBox" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="300"/>
+
+                <Label text="Date commande :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <DatePicker fx:id="orderDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Date prévue :" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <DatePicker fx:id="expectedDatePicker" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Notes :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextArea fx:id="notesArea" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" prefRowCount="3" wrapText="true"/>
+            </GridPane>
+
+            <!-- Lignes de commande -->
+            <Label text="Articles" styleClass="section-title"/>
+            <HBox spacing="5">
+                <ComboBox fx:id="productComboBox" prefWidth="300" promptText="Produit"/>
+                <TextField fx:id="quantityField" promptText="Qté" prefWidth="80"/>
+                <TextField fx:id="unitPriceField" promptText="Prix unitaire" prefWidth="120"/>
+                <Button fx:id="addItemButton" text="Ajouter" onAction="#handleAddItem" styleClass="primary-button"/>
+            </HBox>
+            <TableView fx:id="itemsTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="productCodeColumn" text="Code" prefWidth="100"/>
+                    <TableColumn fx:id="productNameColumn" text="Produit" prefWidth="250"/>
+                    <TableColumn fx:id="quantityColumn" text="Qté" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="quantity"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="unitPriceColumn" text="Prix unitaire" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="unitPrice"/></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="totalPriceColumn" text="Total" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="removeItemButton" text="Supprimer ligne" onAction="#handleRemoveItem" disable="true" styleClass="danger-button"/>
+                <Label fx:id="totalAmountLabel" text="Total : 0,00 €" styleClass="total-label"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

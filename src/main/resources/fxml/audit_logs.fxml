@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.AuditLogsController">
+    <top>
+        <ToolBar>
+            <TextField fx:id="searchField" promptText="Rechercher..." prefWidth="200" onAction="#handleSearch"/>
+            <ComboBox fx:id="actionFilter" prefWidth="180" onAction="#handleSearch"/>
+            <DatePicker fx:id="startDatePicker" onAction="#handleSearch"/>
+            <Label text="à"/>
+            <DatePicker fx:id="endDatePicker" onAction="#handleSearch"/>
+            <Button fx:id="refreshButton" text="Actualiser" onAction="#handleRefresh"/>
+            <Button fx:id="exportButton" text="Exporter" onAction="#handleExport"/>
+        </ToolBar>
+    </top>
+    <center>
+        <TableView fx:id="auditTable" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="timestampColumn" text="Date/Heure" prefWidth="160">
+                    <cellValueFactory><PropertyValueFactory property="timestamp"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="usernameColumn" text="Utilisateur" prefWidth="150">
+                    <cellValueFactory><PropertyValueFactory property="username"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="actionColumn" text="Action" prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="action"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="entityColumn" text="Entité" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="entityName"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="entityIdColumn" text="ID" prefWidth="80">
+                    <cellValueFactory><PropertyValueFactory property="entityId"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="detailsColumn" text="Détails" prefWidth="300">
+                    <cellValueFactory><PropertyValueFactory property="details"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="ipAddressColumn" text="IP" prefWidth="130">
+                    <cellValueFactory><PropertyValueFactory property="ipAddress"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

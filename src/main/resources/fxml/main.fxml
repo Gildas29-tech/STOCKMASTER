@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root" prefHeight="768" prefWidth="1024" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.MainController">
+    <top>
+        <ToolBar styleClass="main-toolbar">
+            <items>
+                <Label fx:id="appTitleLabel" styleClass="toolbar-title" text="StockMaster" />
+                <HBox fx:id="spacer" prefWidth="100" />
+                <Label fx:id="userInfoLabel" styleClass="toolbar-user" text="Utilisateur" />
+                <Button fx:id="logoutButton" styleClass="toolbar-button" text="Déconnexion" onAction="#handleLogout" />
+            </items>
+        </ToolBar>
+    </top>
+    <left>
+        <VBox fx:id="sidebar" prefWidth="250" styleClass="sidebar">
+            <padding>
+                <Insets top="20" left="10" right="10" bottom="20" />
+            </padding>
+            <children>
+                <Label fx:id="sidebarTitle" styleClass="sidebar-title" text="MENU" />
+                <VBox fx:id="menuContainer" spacing="5" />
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="SELECTED_TAB">
+            <tabs>
+                <Tab fx:id="dashboardTab" text="Tableau de bord" closable="false">
+                    <content>
+                        <BorderPane fx:id="dashboardContent" />
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+    <bottom>
+        <ToolBar styleClass="status-bar">
+            <items>
+                <Label fx:id="statusLabel" text="Prêt" />
+                <HBox prefWidth="100" />
+                <Label fx:id="dbStatusLabel" text="DB: Connectée" />
+            </items>
+        </ToolBar>
+    </bottom>
+</BorderPane>

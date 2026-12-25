@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<GridPane fx:id="dashboardGrid" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.DashboardController">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="25"/>
+        <ColumnConstraints percentWidth="25"/>
+        <ColumnConstraints percentWidth="25"/>
+        <ColumnConstraints percentWidth="25"/>
+    </columnConstraints>
+    <VBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <Label text="Ventes du mois" styleClass="dashboard-card-title"/>
+        <Label fx:id="totalSalesLabel" text="0,00 €" styleClass="dashboard-card-value"/>
+    </VBox>
+    <VBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="0">
+        <Label text="Achats du mois" styleClass="dashboard-card-title"/>
+        <Label fx:id="totalPurchasesLabel" text="0,00 €" styleClass="dashboard-card-value"/>
+    </VBox>
+    <VBox spacing="10" GridPane.columnIndex="2" GridPane.rowIndex="0">
+        <Label text="Total produits" styleClass="dashboard-card-title"/>
+        <Label fx:id="totalProductsLabel" text="0" styleClass="dashboard-card-value"/>
+    </VBox>
+    <VBox spacing="10" GridPane.columnIndex="3" GridPane.rowIndex="0">
+        <Label text="Stock faible" styleClass="dashboard-card-title"/>
+        <Label fx:id="lowStockLabel" text="0" styleClass="dashboard-card-value warning-text"/>
+    </VBox>
+    <VBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="1">
+        <Label text="Réceptions en attente" styleClass="dashboard-card-title"/>
+        <Label fx:id="pendingReceiptsLabel" text="0" styleClass="dashboard-card-value"/>
+    </VBox>
+    <VBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+        <Label text="Factures impayées" styleClass="dashboard-card-title"/>
+        <Label fx:id="unpaidInvoicesLabel" text="0" styleClass="dashboard-card-value"/>
+    </VBox>
+    <VBox spacing="10" GridPane.columnIndex="2" GridPane.rowIndex="1">
+        <Label text="Ventes aujourd'hui" styleClass="dashboard-card-title"/>
+        <Label fx:id="todaysSalesLabel" text="0,00 €" styleClass="dashboard-card-value"/>
+    </VBox>
+    <VBox spacing="10" GridPane.columnIndex="3" GridPane.rowIndex="1">
+        <Label text="Achats aujourd'hui" styleClass="dashboard-card-title"/>
+        <Label fx:id="todaysPurchasesLabel" text="0,00 €" styleClass="dashboard-card-value"/>
+    </VBox>
+    <HBox GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="2" styleClass="dashboard-actions">
+        <Button fx:id="refreshButton" text="Actualiser" onAction="#handleRefresh" styleClass="primary-button"/>
+    </HBox>
+</GridPane>

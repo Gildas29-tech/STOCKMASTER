@@ -1,0 +1,607 @@
+/* ========================================
+   StockMaster - Styles principaux
+   ======================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-base: #f8f9fa;
+    -fx-background: #ffffff;
+}
+
+/* ========================================
+   Couleurs principales
+   ======================================== */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #dbeafe;
+    --secondary-color: #64748b;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #06b6d4;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #f1f5f9;
+    --toolbar-bg: #ffffff;
+    --status-bar-bg: #f1f5f9;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-color: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-light: #1e3a5f;
+        --secondary-color: #94a3b8;
+        --success-color: #34d399;
+        --warning-color: #fbbf24;
+        --danger-color: #f87171;
+        --info-color: #22d3ee;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --border-color: #334155;
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --sidebar-bg: #0f172a;
+        --sidebar-text: #f1f5f9;
+        --toolbar-bg: #1e293b;
+        --status-bar-bg: #1e293b;
+    }
+}
+
+/* ========================================
+   Login Page
+   ======================================== */
+.header-section {
+    -fx-padding: 40 20 20 20;
+}
+
+.logo {
+    -fx-font-size: 48px;
+}
+
+.app-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: var(--primary-color);
+}
+
+.app-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: var(--text-secondary);
+}
+
+.login-form {
+    -fx-padding: 30;
+    -fx-background-color: var(--bg-primary);
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 4);
+    -fx-border-color: var(--border-color);
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+
+.section-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 600;
+    -fx-text-fill: var(--text-primary);
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: var(--text-secondary);
+}
+
+.input-field {
+    -fx-pref-height: 42px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: var(--border-color);
+    -fx-border-width: 1;
+    -fx-padding: 0 12;
+    -fx-font-size: 14px;
+}
+
+.input-field:focused {
+    -fx-border-color: var(--primary-color);
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.2), 8, 0, 0, 0);
+}
+
+.primary-button {
+    -fx-pref-height: 44px;
+    -fx-background-color: var(--primary-color);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: var(--primary-hover);
+}
+
+.primary-button:pressed {
+    -fx-background-color: var(--primary-hover);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.primary-button:disabled {
+    -fx-background-color: #93c5fd;
+    -fx-cursor: wait;
+}
+
+.error-label {
+    -fx-text-fill: var(--danger-color);
+    -fx-font-size: 13px;
+    -fx-padding: 10 0 0 0;
+    -fx-alignment: center;
+}
+
+.version-label {
+    -fx-text-fill: var(--text-secondary);
+    -fx-font-size: 12px;
+    -fx-padding: 20 0 0 0;
+}
+
+/* ========================================
+   Main Layout
+   ======================================== */
+.main-toolbar {
+    -fx-background-color: var(--toolbar-bg);
+    -fx-border-color: transparent transparent var(--border-color) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 20;
+    -fx-pref-height: 56px;
+}
+
+.toolbar-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+    -fx-text-fill: var(--primary-color);
+}
+
+.toolbar-user {
+    -fx-text-fill: var(--text-primary);
+    -fx-font-weight: 500;
+}
+
+.toolbar-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: var(--text-secondary);
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.toolbar-button:hover {
+    -fx-background-color: var(--bg-secondary);
+    -fx-text-fill: var(--danger-color);
+}
+
+.sidebar {
+    -fx-background-color: var(--sidebar-bg);
+    -fx-border-color: transparent var(--border-color) transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-title {
+    -fx-text-fill: var(--sidebar-text);
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-transform: uppercase;
+    -fx-letter-spacing: 1px;
+    -fx-opacity: 0.6;
+    -fx-padding: 0 0 15 5;
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: var(--sidebar-text);
+    -fx-font-size: 14px;
+    -fx-font-weight: 400;
+    -fx-padding: 12 15;
+    -fx-background-radius: 8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+}
+
+.menu-button:focused {
+    -fx-background-color: var(--primary-color);
+    -fx-text-fill: white;
+}
+
+.menu-separator {
+    -fx-text-fill: var(--sidebar-text);
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-transform: uppercase;
+    -fx-letter-spacing: 1px;
+    -fx-opacity: 0.5;
+}
+
+.status-bar {
+    -fx-background-color: var(--status-bar-bg);
+    -fx-border-color: var(--border-color) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 0 20;
+    -fx-pref-height: 32px;
+}
+
+.status-bar Label {
+    -fx-text-fill: var(--text-secondary);
+    -fx-font-size: 12px;
+}
+
+/* ========================================
+   TabPane
+   ======================================== */
+.tab-pane {
+    -fx-background-color: var(--bg-primary);
+    -fx-border-color: transparent;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: var(--bg-secondary);
+    -fx-border-color: transparent transparent var(--border-color) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 10 0 10;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: var(--bg-primary);
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: var(--text-secondary);
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-padding: 12 16;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: var(--primary-color);
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-border-color: transparent transparent var(--primary-color) transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tab-pane .tab-close-button {
+    -fx-background-radius: 4;
+    -fx-padding: 4;
+}
+
+.tab-pane .tab-close-button:hover {
+    -fx-background-color: var(--danger-color);
+    -fx-text-fill: white;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-background-color: var(--bg-secondary);
+    -fx-text-fill: var(--text-primary);
+    -fx-border-color: var(--border-color);
+    -fx-border-width: 1;
+}
+
+.button:hover {
+    -fx-background-color: var(--border-color);
+}
+
+.button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.button:focused {
+    -fx-border-color: var(--primary-color);
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.2), 8, 0, 0, 0);
+}
+
+.button-primary {
+    -fx-background-color: var(--primary-color);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+.button-primary:hover {
+    -fx-background-color: var(--primary-hover);
+}
+
+.button-success {
+    -fx-background-color: var(--success-color);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+.button-success:hover {
+    -fx-background-color: #059669;
+}
+
+.button-warning {
+    -fx-background-color: var(--warning-color);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+.button-warning:hover {
+    -fx-background-color: #d97706;
+}
+
+.button-danger {
+    -fx-background-color: var(--danger-color);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+.button-danger:hover {
+    -fx-background-color: #dc2626;
+}
+
+.button-secondary {
+    -fx-background-color: var(--secondary-color);
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #475569;
+}
+
+/* ========================================
+   Form Fields
+   ======================================== */
+.text-field, .combo-box, .date-picker, .spinner {
+    -fx-pref-height: 38px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: var(--border-color);
+    -fx-border-width: 1;
+    -fx-padding: 0 12;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: var(--primary-color);
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.2), 8, 0, 0, 0);
+}
+
+.label {
+    -fx-text-fill: var(--text-primary);
+    -fx-font-size: 13px;
+}
+
+.field-label {
+    -fx-text-fill: var(--text-secondary);
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+/* ========================================
+   TableView
+   ======================================== */
+.table-view {
+    -fx-background-color: var(--bg-primary);
+    -fx-border-color: var(--border-color);
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: var(--bg-secondary);
+    -fx-border-color: transparent transparent var(--border-color) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: var(--text-primary);
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+    -fx-padding: 10 12;
+}
+
+.table-view .table-row-cell {
+    -fx-border-color: transparent transparent var(--border-color) transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: var(--bg-secondary);
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: var(--primary-light);
+    -fx-text-fill: var(--primary-color);
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: var(--bg-secondary);
+}
+
+.table-view .virtual-flow {
+    -fx-background-color: transparent;
+}
+
+/* ========================================
+   Dialogs
+   ======================================== */
+.dialog-pane {
+    -fx-background-color: var(--bg-primary);
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: var(--bg-secondary);
+    -fx-border-radius: 12 12 0 0;
+    -fx-background-radius: 12 12 0 0;
+    -fx-padding: 20;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: var(--text-primary);
+}
+
+.dialog-pane .content {
+    -fx-padding: 20;
+}
+
+.dialog-pane .button-bar {
+    -fx-padding: 16 20 20 20;
+    -fx-background-color: transparent;
+}
+
+/* ========================================
+   ScrollPane
+   ======================================== */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+    -fx-pref-height: 8px;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: var(--secondary-color);
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: var(--text-secondary);
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+/* ========================================
+   Tooltip
+   ======================================== */
+.tooltip {
+    -fx-background-color: var(--text-primary);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
+}
+
+/* ========================================
+   Cards / Panels
+   ======================================== */
+.card {
+    -fx-background-color: var(--bg-primary);
+    -fx-background-radius: 10;
+    -fx-border-color: var(--border-color);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: var(--text-primary);
+}
+
+.card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+    -fx-text-fill: var(--text-primary);
+}
+
+.card-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: var(--text-secondary);
+}
+
+/* ========================================
+   Badges / Tags
+   ======================================== */
+.badge {
+    -fx-padding: 4 10;
+    -fx-background-radius: 20;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: white;
+}
+
+.badge-success {
+    -fx-background-color: var(--success-color);
+}
+
+.badge-warning {
+    -fx-background-color: var(--warning-color);
+}
+
+.badge-danger {
+    -fx-background-color: var(--danger-color);
+}
+
+.badge-info {
+    -fx-background-color: var(--info-color);
+}
+
+.badge-secondary {
+    -fx-background-color: var(--secondary-color);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes fadeIn {
+    from { -fx-opacity: 0; }
+    to { -fx-opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { -fx-translate-y: -10px; -fx-opacity: 0; }
+    to { -fx-translate-y: 0; -fx-opacity: 1; }
+}
+
+.fade-in {
+    -fx-animation: fadeIn 0.3s ease-out;
+}
+
+.slide-in {
+    -fx-animation: slideIn 0.3s ease-out;
+}

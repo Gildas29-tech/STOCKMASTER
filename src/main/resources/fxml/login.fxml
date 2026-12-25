@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600" prefWidth="900" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.stockmaster.presentation.LoginController">
+    <children>
+        <VBox alignment="CENTER" prefHeight="600.0" prefWidth="900.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <!-- Logo et titre -->
+                <VBox alignment="CENTER" spacing="10" styleClass="header-section">
+                    <Label fx:id="logoLabel" styleClass="logo" text="📦" />
+                    <Label styleClass="app-title" text="StockMaster" />
+                    <Label styleClass="app-subtitle" text="Gestion intelligente des stocks et des ventes" />
+                </VBox>
+
+                <!-- Formulaire de connexion -->
+                <VBox alignment="CENTER" maxWidth="400" spacing="20" styleClass="login-form">
+                    <Label styleClass="section-title" text="Connexion" />
+
+                    <VBox spacing="15">
+                        <VBox spacing="5">
+                            <Label styleClass="field-label" text="Nom d'utilisateur" />
+                            <TextField fx:id="usernameField" promptText="Entrez votre nom d'utilisateur" styleClass="input-field" />
+                        </VBox>
+
+                        <VBox spacing="5">
+                            <Label styleClass="field-label" text="Mot de passe" />
+                            <PasswordField fx:id="passwordField" promptText="Entrez votre mot de passe" styleClass="input-field" />
+                        </VBox>
+
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <CheckBox fx:id="rememberMeCheckBox" text="Se souvenir de moi" />
+                            <Hyperlink fx:id="forgotPasswordLink" text="Mot de passe oublié ?" />
+                        </HBox>
+
+                        <Button fx:id="loginButton" defaultButton="true" maxWidth="Infinity" styleClass="primary-button" text="Se connecter" />
+                    </VBox>
+
+                    <Label fx:id="errorLabel" styleClass="error-label" text="" visible="false" wrapText="true" />
+                </VBox>
+
+                <!-- Informations version -->
+                <Label fx:id="versionLabel" styleClass="version-label" text="Version 1.0.0" />
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
